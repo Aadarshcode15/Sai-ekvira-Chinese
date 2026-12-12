@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#120B09">
+
+  <!-- Primary SEO (title & description are also synced from js/config.js) -->
+  <title>Sai Ekvira Chinese | Indo-Chinese Food in Pen · Pure Veg &amp; Non-Veg</title>
+  <meta name="description" content="Sai Ekvira Chinese in Chinchpada, Pen — serving fresh wok-tossed Indo-Chinese food with separate Pure Veg &amp; Non-Veg kitchens. Dine-in &amp; takeaway, Mon–Sun 12 PM – 11 PM.">
+
+  <!-- Open Graph tags for WhatsApp / social sharing -->
+  <meta property="og:type" content="restaurant.restaurant">
+  <meta property="og:title" content="Sai Ekvira Chinese — Indo-Chinese Food in Pen">
+  <meta property="og:description" content="Two separate kitchens for Pure Veg &amp; Non-Veg. Wok-tossed to order in Chinchpada, Pen. Dine-in &amp; takeaway.">
+  <meta property="og:image" content="assets/img/hero.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <!-- Preconnect to Google Fonts for fast typography loading on mobile -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!--
+    WHY THIS TINY INLINE SCRIPT IS IN <head>:
+    If the visitor already saw the preloader during this browser session (or prefers reduced motion),
+    we tag <html> before first paint so the preloader never flashes even for a single frame.
+  -->
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || sessionStorage.getItem('sec_preloader_seen') === '1') {
+          document.documentElement.classList.add('skip-preloader');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Data & application scripts loaded with defer so rendering is never blocked -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/menu-data.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Subtle dark grain & twilight ambient glow layers (CSS-only, zero GPU bloat) -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       PRELOADER (<= 1s on first session visit; skipped on repeat visits)
+       ======================================================================== -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-wok" viewBox="0 0 80 80" width="76" height="76" fill="none" aria-hidden="true">
+        <path class="steam-line steam-1" d="M28 28C28 22 33 20 33 14" stroke="#F6B33D" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="steam-line steam-2" d="M40 25C40 18 45 16 45 9" stroke="#FFE8B0" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="steam-line steam-3" d="M52 28C52 22 57 20 57 14" stroke="#E8392B" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M14 40H66C66 54.5 54.4 64 40 64C25.6 64 14 54.5 14 40Z" fill="#E8392B"/>
+        <path d="M11 40H69" stroke="#FFE8B0" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M6 36L14 40" stroke="#F6B33D" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M66 40L74 36" stroke="#F6B33D" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <p class="preloader-marathi" data-config="marathiName"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DESKTOP TOP NAVIGATION & MOBILE COMPACT BRAND BAR
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup" data-nav-tab="home" aria-label="Go to Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <path d="M11 11C11 8.5 13 8 13 5.5" stroke="#F6B33D" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M18 10C18 7 20 6.5 20 3.5" stroke="#FFE8B0" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M25 11C25 8.5 27 8 27 5.5" stroke="#E8392B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M6 17H30C30 24.5 24.6 29.5 18 29.5C11.4 29.5 6 24.5 6 17Z" fill="#E8392B"/>
+            <path d="M4.5 17H31.5" stroke="#FFE8B0" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-config="name"></span>
+          <span class="brand-marathi" data-config="marathiName"></span>
+        </span>
+      </a>
+
+      <!-- Desktop tablist with animated sliding underline indicator -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <div class="nav-tablist" role="tablist" aria-label="Site sections" data-tablist="desktop">
+          <button type="button" role="tab" class="nav-tab is-active" id="tab-home" aria-selected="true" aria-controls="panel-home" data-tab="home">Home</button>
+          <button type="button" role="tab" class="nav-tab" id="tab-menu" aria-selected="false" aria-controls="panel-menu" data-tab="menu" tabindex="-1">Menu</button>
+          <button type="button" role="tab" class="nav-tab" id="tab-about" aria-selected="false" aria-controls="panel-about" data-tab="about" tabindex="-1">About</button>
+          <button type="button" role="tab" class="nav-tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery" tabindex="-1">Gallery</button>
+          <button type="button" role="tab" class="nav-tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" data-tab="reviews" tabindex="-1">Reviews</button>
+          <button type="button" role="tab" class="nav-tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" data-tab="contact" tabindex="-1">Contact</button>
+          <span class="nav-indicator" id="desktop-nav-indicator" aria-hidden="true"></span>
+        </div>
+      </nav>
+
+      <!-- Header utility status, live order pill & quick call CTA -->
+      <div class="header-actions">
+        <span class="live-status-pill" data-live-status aria-live="polite">Checking hours</span>
+        <a href="#menu" id="header-order-pill" class="header-order-pill" data-nav-tab="menu" aria-label="View current order in menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M9 19h6"/></svg>
+          <span id="header-order-text">Order · ₹0</span>
+        </a>
+        <a class="btn btn-sm btn-chili desktop-call-btn" data-config-href="phoneHref" aria-label="Call restaurant">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT: ALL 6 TAB PANELS (indexed in HTML, one active at a time)
+       ======================================================================== -->
+  <main id="main-content" class="site-main">
+
+    <!-- ----------------------------------------------------------------------
+         TAB 1: HOME
+         ---------------------------------------------------------------------- -->
+    <section id="panel-home" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-home" data-panel="home">
+      <div class="hero-stage" id="hero-stage">
+        <!-- Lightweight canvas steam particles; pauses automatically off-screen -->
+        <canvas id="steam-canvas" class="steam-canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <!-- Marathi signboard display title with one-time neon flicker-on -->
+            <p class="hero-marathi neon-flicker" data-config="marathiName" lang="mr"></p>
+
+            <h1 class="hero-title" tabindex="-1" data-panel-heading data-config="name"></h1>
+
+            <p class="hero-tagline" data-config="tagline"></p>
+
+            <!-- Separate kitchens key trust badge -->
+            <div class="kitchen-trust-banner" role="note" aria-label="Separate kitchens for Pure Veg and Non-Veg">
+              <span class="diet-marks-pair" aria-hidden="true">
+                <span class="diet-mark diet-mark--veg"><span class="diet-dot"></span></span>
+                <span class="diet-mark diet-mark--nonveg"><span class="diet-dot"></span></span>
+              </span>
+              <span class="kitchen-trust-copy">
+                <strong data-config="kitchenTrust"></strong>
+                <span class="kitchen-sub" data-config="serviceMode"></span>
+              </span>
+            </div>
+
+            <!-- Primary conversion actions -->
+            <div class="hero-ctas">
+              <a href="#menu" class="btn btn-chili btn-magnetic ripple-btn" data-nav-tab="menu">
+                <span>View Menu</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-saffron-outline btn-magnetic ripple-btn" data-config-href="phoneHref">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Call Now</span>
+              </a>
+              <a class="btn btn-ghost ripple-btn" data-directions-link target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>Get Directions</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Storefront Showcase + Floating Dish Spotlight -->
+          <div class="hero-visual-stack">
+            <div class="hero-visual led-frame">
+              <div class="hero-photo-wrap">
+                <img id="hero-storefront-img" class="hero-photo" width="1050" height="763" fetchpriority="high" decoding="async" alt="">
+                <div class="hero-photo-scrim" aria-hidden="true"></div>
+                <div class="hero-photo-caption">
+                  <span class="caption-pin" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <span data-config="landmark"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating live signature dish card populated from menu-data.js topPick -->
+            <a href="#menu" id="hero-dish-spotlight" class="hero-dish-spotlight" data-nav-tab="menu" aria-label="Featured dish in menu"></a>
+          </div>
+        </div>
+
+        <!-- Hero Trust Strip -->
+        <div class="container">
+          <ul class="trust-strip" aria-label="Restaurant highlights">
+            <li class="trust-item">
+              <a href="#reviews" class="trust-link" data-nav-tab="reviews">
+                <svg class="trust-star" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span id="trust-rating-text">4.8 on Google</span>
+              </a>
+            </li>
+            <li class="trust-item">
+              <span class="diet-marks-pair diet-marks-pair--sm" aria-hidden="true">
+                <span class="diet-mark diet-mark--veg"><span class="diet-dot"></span></span>
+                <span class="diet-mark diet-mark--nonveg"><span class="diet-dot"></span></span>
+              </span>
+              <span data-config="kitchenTrust"></span>
+            </li>
+            <li class="trust-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8"/><path d="M8.5 14.5A2.5 2.5 0 0 0 11 17"/><path d="M4 21h16"/></svg>
+              <span>Wok-tossed to order</span>
+            </li>
+            <li class="trust-item trust-item--live">
+              <span class="live-status-pill live-status-pill--inline" data-live-status></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Popular Dishes Horizontal Snap-Scroll Row (Direct Orderable) -->
+      <section class="section home-popular-section" aria-labelledby="home-popular-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <h2 id="home-popular-heading" class="section-title led-title">Popular Dishes</h2>
+              <p class="section-lead">Tap Add directly on any signature dish or explore the full menu.</p>
+            </div>
+            <a href="#menu" class="section-action-link" data-nav-tab="menu">
+              <span>Full Menu</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div id="home-popular-row" class="popular-snap-row" aria-label="Popular dishes"></div>
+        </div>
+      </section>
+
+      <!-- Visual Trust Band: Separate Pure Veg & Non-Veg Kitchens + Full Menu Invitation -->
+      <section class="section home-kitchens-band" aria-labelledby="home-kitchens-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <h2 id="home-kitchens-heading" class="section-title led-title">Two Separate Kitchens. Zero Cross-Contact.</h2>
+              <p class="section-lead">Dedicated woks, utensils, and prep counters keep our Pure Veg dishes 100% separate from Non-Veg cooking — trusted by families across <span data-config="town"></span>.</p>
+            </div>
+          </div>
+
+          <div class="home-proof-grid reveal">
+            <article class="proof-photo-card proof-photo-card--veg">
+              <div class="proof-photo-media">
+                <img src="assets/img/gallery/veg-kitchen-prep.webp" width="960" height="720" loading="lazy" alt="Dedicated Pure Vegetarian kitchen prep counter with fresh vegetables and paneer">
+                <span class="proof-badge proof-badge--veg">
+                  <span class="diet-mark diet-mark--veg diet-mark--xs" aria-hidden="true"><span class="diet-dot"></span></span>
+                  <span>100% Pure Veg Kitchen</span>
+                </span>
+              </div>
+              <div class="proof-photo-body">
+                <h3>Separate Pure Veg Counter</h3>
+                <p>Dedicated steel woks, ladles, oil, and prep boards for Paneer Chilli, Veg Triple Rice, Manchurian, and Soups.</p>
+              </div>
+            </article>
+
+            <article class="proof-photo-card proof-photo-card--nonveg">
+              <div class="proof-photo-media">
+                <img src="assets/img/gallery/wok-flames.webp" width="864" height="1152" loading="lazy" alt="High-flame iron wok tossing fresh noodles at dusk">
+                <span class="proof-badge proof-badge--nonveg">
+                  <span class="diet-mark diet-mark--nonveg diet-mark--xs" aria-hidden="true"><span class="diet-dot"></span></span>
+                  <span>High-Flame Non-Veg Wok</span>
+                </span>
+              </div>
+              <div class="proof-photo-body">
+                <h3>Smoky Wok-Tossed Specials</h3>
+                <p>Fiery Chicken Malaysian Rice, Chopper Rice, and crispy Lollipops tossed fresh to order from noon till 11 PM.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- High-Conversion Dine-In & Takeaway Banner -->
+          <div class="home-cta-banner led-frame reveal">
+            <div class="cta-banner-copy">
+              <h2>Dine In or Pack It Piping Hot</h2>
+              <p>Browse all 76 dishes with Half &amp; Full prices, estimate your counter total in seconds, or call <strong data-config="owner"></strong> directly.</p>
+            </div>
+            <div class="cta-banner-actions">
+              <a href="#menu" class="btn btn-chili btn-magnetic ripple-btn" data-nav-tab="menu">
+                <span>Browse Full Menu</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-saffron-outline ripple-btn" data-config-href="phoneHref">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span data-config="phoneDisplay"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         TAB 2: MENU + ORDER TOTAL
+         ---------------------------------------------------------------------- -->
+    <section id="panel-menu" class="tab-panel" role="tabpanel" aria-labelledby="tab-menu" data-panel="menu" hidden>
+      <div class="container menu-page-header">
+        <div class="menu-head-row">
+          <div>
+            <h2 class="section-title led-title" tabindex="-1" data-panel-heading>Menu &amp; Order Estimator</h2>
+            <p class="section-lead">Pick Veg or Non-Veg dishes cooked in separate woks, choose Half or Full portions, and check your total before ordering at the counter.</p>
+          </div>
+          <div class="kitchen-legend" aria-label="Dietary kitchen marks">
+            <span class="legend-chip">
+              <span class="diet-mark diet-mark--veg" aria-hidden="true"><span class="diet-dot"></span></span>
+              <span>Pure Veg Kitchen</span>
+            </span>
+            <span class="legend-chip">
+              <span class="diet-mark diet-mark--nonveg" aria-hidden="true"><span class="diet-dot"></span></span>
+              <span>Non-Veg Kitchen</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky controls: Veg/Non-Veg toggle + search + category scroll-spy chips -->
+      <div class="menu-sticky-bar" id="menu-sticky-bar">
+        <div class="container menu-controls-wrap">
+          <div class="menu-filter-row">
+            <!-- Animated All / Veg / Non-Veg pill toggle -->
+            <div class="diet-toggle" role="group" aria-label="Filter by Pure Veg or Non-Veg" id="diet-toggle">
+              <span class="diet-toggle-slider" id="diet-toggle-slider" aria-hidden="true"></span>
+              <button type="button" class="diet-btn is-active" data-diet="all" aria-pressed="true">All</button>
+              <button type="button" class="diet-btn" data-diet="veg" aria-pressed="false">
+                <span class="diet-mark diet-mark--veg diet-mark--xs" aria-hidden="true"><span class="diet-dot"></span></span>
+                <span>Veg</span>
+              </button>
+              <button type="button" class="diet-btn" data-diet="nonveg" aria-pressed="false">
+                <span class="diet-mark diet-mark--nonveg diet-mark--xs" aria-hidden="true"><span class="diet-dot"></span></span>
+                <span>Non-Veg</span>
+              </button>
+            </div>
+
+            <!-- Debounced Live Search -->
+            <div class="menu-search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <label for="menu-search" class="sr-only">Search dishes</label>
+              <input id="menu-search" class="menu-search-input" type="search" placeholder="Search dishes (Malaysian, Paneer)..." autocomplete="off">
+              <button type="button" id="menu-search-clear" class="search-clear-btn" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sticky Category Chips (populated dynamically from menu-data.js) -->
+          <div class="category-chips-scroller" id="category-chips" role="navigation" aria-label="Menu categories"></div>
+        </div>
+      </div>
+
+      <!-- Two-column Menu + Sticky Desktop Order Summary -->
+      <div class="container menu-workspace">
+        <div class="menu-catalog-col" id="menu-catalog-col">
+          <!-- Featured Top Picks Section (Chicken Malaysian Rice, Chicken Chopper Rice, etc.) -->
+          <section id="menu-top-picks-section" class="menu-top-picks" aria-labelledby="top-picks-heading">
+            <div class="top-picks-header">
+              <h3 id="top-picks-heading" class="top-picks-title">Top Picks</h3>
+              <p class="top-picks-sub">Most-ordered plates from Sai Ekvira's woks in Pen.</p>
+            </div>
+            <div id="top-picks-grid" class="top-picks-grid"></div>
+          </section>
+
+          <!-- All Menu Categories rendered 100% from js/menu-data.js -->
+          <div id="menu-categories-root" class="menu-categories-root"></div>
+
+          <!-- Empty filter/search state -->
+          <div id="menu-empty-state" class="empty-card" hidden>
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="21" cy="21" r="14"/><path d="m32 32 10 10"/><path d="M16 21h10"/></svg>
+            <p class="empty-title">No matching dishes found</p>
+            <p class="empty-sub">Try clearing your search or switching back to All dishes.</p>
+            <button type="button" id="reset-menu-filters" class="btn btn-sm btn-saffron-outline">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Desktop Sticky Order Summary Side Panel -->
+        <aside class="order-sidebar" id="order-sidebar" aria-label="Order summary">
+          <div class="order-panel led-frame led-frame--subtle">
+            <div class="order-panel-head">
+              <h3 class="order-panel-title">Your Order</h3>
+              <span class="order-count-badge" id="desktop-order-badge">0</span>
+            </div>
+
+            <div class="order-lines-scroll" id="desktop-order-lines" aria-live="polite"></div>
+
+            <div class="order-panel-foot" id="desktop-order-foot">
+              <div class="order-total-row">
+                <span>Estimated Total</span>
+                <strong class="order-grand-total" id="desktop-grand-total">₹0</strong>
+              </div>
+              <p class="order-disclaimer">Prices may vary. Please confirm at the counter.</p>
+              <div class="order-actions">
+                <button type="button" class="btn-clear-order" data-clear-order disabled>Clear all</button>
+                <a class="btn btn-sm btn-chili ripple-btn" data-config-href="phoneHref">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>Call Counter</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         TAB 3: ABOUT
+         ---------------------------------------------------------------------- -->
+    <section id="panel-about" class="tab-panel" role="tabpanel" aria-labelledby="tab-about" data-panel="about" hidden>
+      <div class="container section-space">
+        <div class="section-head reveal">
+          <h2 class="section-title led-title" tabindex="-1" data-panel-heading>About <span data-config="name"></span></h2>
+        </div>
+
+        <!-- Story + Separate Kitchens Showcase -->
+        <div class="about-hero-split reveal">
+          <div class="about-story-card led-frame led-frame--subtle">
+            <h3 class="about-card-heading">From Dusk Till Last Wok on Chinchpada Road</h3>
+            <p class="about-story-copy">
+              Founded and personally overseen by <strong class="text-led" data-config="owner"></strong>,
+              <span data-config="name"></span> (<span class="font-marathi" data-config="marathiName"></span>) brings crisp, smoky Indo-Chinese comfort to families, students, and evening crowds across <span data-config="town"></span>.
+            </p>
+            <p class="about-story-copy">
+              Whether you sit down for dinner with friends or stop by for a hot takeaway parcel, every plate of Triple Rice, Chopper Noodles, Paneer Chilli, and Chicken Lollipop is tossed fresh on high flame — never reheated from a batch tray.
+            </p>
+            <div class="about-owner-meta">
+              <span class="meta-pill">Owner: <strong data-config="owner"></strong></span>
+              <span class="meta-pill" data-config="serviceMode"></span>
+            </div>
+          </div>
+
+          <figure class="about-kitchen-figure">
+            <img src="assets/img/gallery/veg-kitchen-prep.webp" width="960" height="720" loading="lazy" alt="Dedicated Pure Veg stainless steel prep counter at Sai Ekvira Chinese">
+            <figcaption>Separate stainless steel prep counter &amp; wok exclusively for Pure Veg orders.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Separate Kitchens Dedicated Split Callout -->
+        <div class="kitchen-split-feature reveal" aria-label="Separate kitchens guarantee">
+          <div class="kitchen-zone kitchen-zone--veg">
+            <div class="kitchen-zone-head">
+              <span class="diet-mark diet-mark--veg" aria-hidden="true"><span class="diet-dot"></span></span>
+              <h3>Dedicated Pure Veg Kitchen</h3>
+            </div>
+            <p>Separate woks, ladles, chopping boards, oil, and prep bowls used strictly for vegetarian dishes like Paneer Chilli, Veg Triple Rice, and Manchurian.</p>
+          </div>
+          <div class="kitchen-zone kitchen-zone--nonveg">
+            <div class="kitchen-zone-head">
+              <span class="diet-mark diet-mark--nonveg" aria-hidden="true"><span class="diet-dot"></span></span>
+              <h3>Dedicated Non-Veg Kitchen</h3>
+            </div>
+            <p>Independent high-flame station for Chicken Malaysian Rice, Chicken Chopper Rice, Lollipops, and Crispy — cooked at full wok heat with zero cross-over.</p>
+          </div>
+        </div>
+
+        <!-- Highlight Pillars -->
+        <div class="about-highlights reveal">
+          <article class="highlight-tile">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8"/><path d="M5 20h14"/></svg>
+            </span>
+            <h3>Wok-Tossed to Order</h3>
+            <p>Each order hits a roaring iron wok fresh when you ask — preserving crisp veggies, crunch, and smoky wok aroma.</p>
+          </article>
+
+          <article class="highlight-tile">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <h3>Pen Local Favourite</h3>
+            <p>Loved across Chinchpada and Pen for generous portions, punchy Schezwan chutney, and consistent taste every evening.</p>
+          </article>
+
+          <article class="highlight-tile">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+            </span>
+            <h3>Honest Half &amp; Full Pricing</h3>
+            <p>Flexible Half and Full plates starting from ₹40 soups and ₹90 rice so solo cravings and family dinners both fit your budget.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         TAB 4: GALLERY (Masonry Grid + Accessible Swipeable Lightbox)
+         ---------------------------------------------------------------------- -->
+    <section id="panel-gallery" class="tab-panel" role="tabpanel" aria-labelledby="tab-gallery" data-panel="gallery" hidden>
+      <div class="container section-space">
+        <div class="section-head reveal">
+          <h2 class="section-title led-title" tabindex="-1" data-panel-heading>Gallery</h2>
+          <p class="section-lead">Inside our woks, separate kitchens, signature plates, and evening atmosphere in <span data-config="town"></span>.</p>
+        </div>
+
+        <!-- Populated dynamically from window.GALLERY_ITEMS in js/menu-data.js -->
+        <div id="gallery-masonry" class="gallery-masonry"></div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         TAB 5: REVIEWS (Lazy Google Places API + Safe Fallback)
+         ---------------------------------------------------------------------- -->
+    <section id="panel-reviews" class="tab-panel" role="tabpanel" aria-labelledby="tab-reviews" data-panel="reviews" hidden>
+      <div class="container section-space">
+        <div class="section-head reveal">
+          <h2 class="section-title led-title" tabindex="-1" data-panel-heading>Guest Reviews</h2>
+        </div>
+
+        <!-- Rating Summary Card -->
+        <div class="reviews-hero-card led-frame" id="reviews-hero-card">
+          <div class="reviews-score-block">
+            <div class="reviews-big-number" id="reviews-score-value">4.8</div>
+            <div class="reviews-stars-wrap">
+              <div class="animated-stars" id="reviews-stars-display" role="img" aria-label="Rated 4.8 out of 5 stars">
+                <div class="stars-bg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div class="stars-fill" id="reviews-stars-fill" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+              <p class="reviews-count-text" id="reviews-count-text">Based on 9 Google reviews</p>
+            </div>
+          </div>
+
+          <div class="reviews-cta-group">
+            <a id="btn-see-all-reviews" class="btn btn-saffron-outline ripple-btn" target="_blank" rel="noopener noreferrer">
+              <span>See all reviews on Google</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a id="btn-write-review" class="btn btn-chili ripple-btn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>Write a review</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Reviews Carousel / Fallback State Container -->
+        <div id="reviews-stage" class="reviews-stage" aria-live="polite">
+          <!-- Loading shimmer state when fetching live Google Places reviews -->
+          <div id="reviews-loading" class="reviews-loading" hidden>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+
+          <!-- Live Google Reviews Carousel (populated safely via textContent) -->
+          <div id="reviews-carousel-wrap" class="reviews-carousel-wrap" hidden>
+            <div class="reviews-carousel-controls">
+              <button type="button" id="reviews-prev" class="carousel-arrow" aria-label="Previous reviews">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" id="reviews-next" class="carousel-arrow" aria-label="Next reviews">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+            <div id="reviews-track" class="reviews-track" tabindex="0" aria-label="Customer reviews carousel"></div>
+            <div id="reviews-dots" class="reviews-dots" role="tablist" aria-label="Review pages"></div>
+            <p class="google-attribution">Reviews powered by <span class="google-wordmark">Google</span></p>
+          </div>
+
+          <!-- Clean Fallback State (when API key is empty, unconfigured, or times out > 8s) -->
+          <div id="reviews-fallback" class="reviews-fallback-card" hidden>
+            <div class="fallback-badge-row">
+              <span class="google-pill">Google Business Profile</span>
+            </div>
+            <h3>Verified Rating on Google Maps</h3>
+            <p id="reviews-fallback-note">Live review snippets appear automatically once your Google Maps API key &amp; Place ID are connected in <code>js/config.js</code>. Meanwhile, tap either button above to read or leave a review directly on Google.</p>
+            <p class="google-attribution">Rating snapshot · Powered by <span class="google-wordmark">Google</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         TAB 6: CONTACT (Map, Hours Table, Call & Directions)
+         ---------------------------------------------------------------------- -->
+    <section id="panel-contact" class="tab-panel" role="tabpanel" aria-labelledby="tab-contact" data-panel="contact" hidden>
+      <div class="container section-space">
+        <div class="section-head reveal">
+          <h2 class="section-title led-title" tabindex="-1" data-panel-heading>Visit &amp; Contact</h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Embedded Map (lazy) or Clean Fallback Map Card -->
+          <div class="contact-map-card led-frame">
+            <div id="map-container" class="map-container"></div>
+          </div>
+
+          <!-- Right: Address, Call, Directions & Full Weekly Hours Table -->
+          <div class="contact-details-col">
+            <div class="contact-info-card">
+              <div class="contact-status-line">
+                <span class="live-status-pill" data-live-status></span>
+                <span class="service-chip" data-config="serviceMode"></span>
+              </div>
+
+              <h3 class="contact-shop-name" data-config="name"></h3>
+              <p class="contact-address" data-config="fullAddress"></p>
+
+              <div class="contact-actions">
+                <a class="btn btn-chili ripple-btn" data-config-href="phoneHref">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span data-config="phoneDisplay"></span>
+                </a>
+                <a class="btn btn-saffron-outline ripple-btn" data-directions-link target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                  <span>Directions</span>
+                </a>
+                <a class="btn btn-ghost ripple-btn" data-maps-open-link target="_blank" rel="noopener noreferrer">
+                  <span>Open in Google Maps</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hours-card">
+              <h3>Opening Hours</h3>
+              <table class="hours-table" aria-label="Weekly opening hours">
+                <tbody id="hours-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER (visible at the bottom of every tab)
+       ======================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-marathi" data-config="marathiName"></p>
+        <p class="footer-name" data-config="name"></p>
+        <p class="footer-meta"><span data-config="kitchenTrust"></span> · <span data-config="serviceMode"></span></p>
+      </div>
+
+      <div class="footer-info">
+        <a class="footer-phone" data-config-href="phoneHref" data-config="phoneDisplay"></a>
+        <p class="footer-hours" data-config="hoursSummary"></p>
+        <p class="footer-address" data-config="fullAddress"></p>
+      </div>
+
+      <div class="footer-legal">
+        <p>&copy; <span id="footer-year"></span> <span data-config="name"></span></p>
+        <p class="footer-credit" data-config="footerCredit"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MOBILE FLOATING ORDER BAR & BOTTOM SHEET (<1024px when items > 0 or Menu)
+       ======================================================================== -->
+  <div class="mobile-order-bar" id="mobile-order-bar" hidden>
+    <button type="button" class="mobile-order-bar-btn" id="mobile-order-trigger" aria-haspopup="dialog" aria-controls="mobile-order-sheet" aria-expanded="false">
+      <span class="mobile-bar-summary">
+        <span class="mobile-bar-badge" id="mobile-order-badge">0 items</span>
+        <span class="mobile-bar-dot" aria-hidden="true">·</span>
+        <strong class="mobile-bar-total" id="mobile-order-bar-total">₹0</strong>
+      </span>
+      <span class="mobile-bar-cta">
+        <span>View</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- Mobile Order Bottom Sheet -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <div class="order-sheet" id="mobile-order-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-sheet-title" hidden>
+    <div class="sheet-drag-zone" id="sheet-drag-zone">
+      <span class="sheet-handle" aria-hidden="true"></span>
+    </div>
+    <div class="order-panel-head sheet-head">
+      <h3 id="mobile-sheet-title" class="order-panel-title">Your Order</h3>
+      <button type="button" id="sheet-close-btn" class="icon-close-btn" aria-label="Close order summary">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="order-lines-scroll sheet-scroll" id="mobile-order-lines" aria-live="polite"></div>
+    <div class="order-panel-foot sheet-foot">
+      <div class="order-total-row">
+        <span>Estimated Total</span>
+        <strong class="order-grand-total" id="mobile-grand-total">₹0</strong>
+      </div>
+      <p class="order-disclaimer">Prices may vary. Please confirm at the counter.</p>
+      <div class="order-actions">
+        <button type="button" class="btn-clear-order" data-clear-order disabled>Clear all</button>
+        <a class="btn btn-sm btn-chili ripple-btn" data-config-href="phoneHref">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call Counter</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MOBILE APP-STYLE BOTTOM TAB BAR (<768px)
+       ======================================================================== -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <div class="mobile-tablist" role="tablist" aria-label="Site sections" data-tablist="mobile">
+      <button type="button" role="tab" class="mobile-tab is-active" id="mtab-home" aria-selected="true" aria-controls="panel-home" data-tab="home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" role="tab" class="mobile-tab" id="mtab-menu" aria-selected="false" aria-controls="panel-menu" data-tab="menu" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M9 19h6"/><path d="M10 6c0-1.5 1-2 1-3"/><path d="M14 6c0-1.5 1-2 1-3"/></svg>
+        <span>Menu</span>
+      </button>
+      <button type="button" role="tab" class="mobile-tab" id="mtab-about" aria-selected="false" aria-controls="panel-about" data-tab="about" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>About</span>
+      </button>
+      <button type="button" role="tab" class="mobile-tab" id="mtab-gallery" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+        <span>Gallery</span>
+      </button>
+      <button type="button" role="tab" class="mobile-tab" id="mtab-reviews" aria-selected="false" aria-controls="panel-reviews" data-tab="reviews" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Reviews</span>
+      </button>
+      <button type="button" role="tab" class="mobile-tab" id="mtab-contact" aria-selected="false" aria-controls="panel-contact" data-tab="contact" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Contact</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       GALLERY LIGHTBOX MODAL (focus-trapped, arrow keys, Esc, swipe on mobile)
+       ======================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog" id="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+        <button type="button" id="lightbox-close" class="icon-close-btn lightbox-close" aria-label="Close photo viewer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-nav--prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="">
+          <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-nav--next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
