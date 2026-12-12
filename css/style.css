@@ -3054,6 +3054,17 @@ html.skip-preloader .preloader {
   flex-shrink: 0;
 }
 
+.review-avatar--fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dusk);
+  color: var(--saffron);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
 .review-author-link {
   font-weight: 700;
   color: var(--cream);

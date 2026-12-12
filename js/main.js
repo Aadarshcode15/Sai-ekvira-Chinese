@@ -536,6 +536,11 @@
       updateDietToggleSlider();
     });
 
+    // Re-align sliding underline once web fonts finish loading
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateDesktopIndicator);
+    }
+
     // Initial route from URL hash
     applyTabSwitchDOM(parseTabFromHash(), false);
   }
@@ -1998,32 +2003,39 @@
   }
 
   /**
-   * Google's official inline dynamic bootstrap loader, wrapped in a Promise
-   * so we ONLY load Maps JS when the user first visits the Reviews tab.
+   * Loads the Maps JavaScript API lazily when the Reviews tab first opens.
+   * Uses Google's async callback parameter so google.maps.importLibrary is
+   * guaranteed to be attached before resolving.
    */
   function loadGoogleMapsBootstrap(apiKey) {
-    return new Promise((resolve, reject) => {
-      if (window.google && window.google.maps && window.google.maps.importLibrary) {
-        resolve(window.google.maps);
-        return;
-      }
+    if (window.google && window.google.maps && typeof window.google.maps.importLibrary === "function") {
+      return Promise.resolve(window.google.maps);
+    }
 
-      const g = window.google || (window.google = {});
-      const m = g.maps || (g.maps = {});
-      if (m.importLibrary) {
-        resolve(m);
-        return;
-      }
+    return new Promise((resolve, reject) => {
+      const cbName = "__saiEkviraGmapsReady";
+      window[cbName] = () => {
+        delete window[cbName];
+        if (window.google && window.google.maps && typeof window.google.maps.importLibrary === "function") {
+          resolve(window.google.maps);
+        } else {
+          reject(new Error("Google Maps importLibrary unavailable"));
+        }
+      };
 
       const params = new URLSearchParams({
         key: apiKey,
-        v: "weekly"
+        v: "weekly",
+        loading: "async",
+        callback: cbName
       });
       const script = document.createElement("script");
-      script.src = `https://maps.googleapis.com/maps/api/js?${params.toString()}&loading=async`;
+      script.src = `https://maps.googleapis.com/maps/api/js?${params.toString()}`;
       script.async = true;
-      script.onload = () => resolve(window.google.maps);
-      script.onerror = () => reject(new Error("Failed to load Google Maps API"));
+      script.onerror = () => {
+        delete window[cbName];
+        reject(new Error("Failed to load Google Maps API"));
+      };
       document.head.appendChild(script);
     });
   }
@@ -2047,22 +2059,34 @@
       authorRow.className = "review-author-row";
 
       const attr = rev.authorAttribution || {};
+      const displayName = attr.displayName || "Google User";
+      const makeInitialAvatar = () => {
+        const badge = document.createElement("span");
+        badge.className = "review-avatar review-avatar--fallback";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = displayName.trim().charAt(0).toUpperCase() || "G";
+        return badge;
+      };
+
       if (attr.photoURI) {
         const avatar = document.createElement("img");
         avatar.className = "review-avatar";
         avatar.src = attr.photoURI;
-        avatar.alt = attr.displayName || "Google reviewer";
+        avatar.alt = displayName;
         avatar.width = 42;
         avatar.height = 42;
-        avatar.loading = "lazy";
+        avatar.decoding = "async";
         avatar.referrerPolicy = "no-referrer";
+        avatar.addEventListener("error", () => avatar.replaceWith(makeInitialAvatar()));
         authorRow.appendChild(avatar);
+      } else {
+        authorRow.appendChild(makeInitialAvatar());
       }
 
       const authorMeta = document.createElement("div");
       const authorLink = document.createElement("a");
       authorLink.className = "review-author-link";
-      authorLink.textContent = attr.displayName || "Google User";
+      authorLink.textContent = displayName;
       if (attr.uri) {
         authorLink.href = attr.uri;
         authorLink.target = "_blank";
