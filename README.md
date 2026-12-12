@@ -41,20 +41,35 @@ A fast, static HTML5 / CSS3 / Vanilla JavaScript website for **Sai Ekvira Chines
 
 ---
 
-## 4. Creating & Securing a Google Maps JavaScript API Key (For Live Reviews)
+## 4. Using `.env` Locally & GitHub Secrets for Live Reviews
 
-1. Go to [Google Cloud Console](https://console.cloud.google.com/), create/select a project, and enable **Maps JavaScript API** + **Places API (New)**.
-2. Navigate to **APIs & Services → Credentials → Create Credentials → API key**.
-3. **Restrict the API Key (Required for Security):**
-   - Under **Application restrictions**, choose **Websites (HTTP referrers)** and add your live domain(s), e.g. `https://saiekvirachinese.netlify.app/*` and `http://127.0.0.1:5500/*` for local testing.
-   - Under **API restrictions**, select **Restrict key** and allow only **Maps JavaScript API** (and **Places API (New)**).
-4. **Set a Billing Budget Alert:**
-   - Go to **Billing → Budgets & alerts → Create Budget** (e.g., ₹500/month with alerts at 50%, 90%, 100%) so unexpected traffic never creates surprise charges.
-5. Paste the key into `google.apiKey` in `js/config.js`. Leave `apiKey: ""` anytime to display the clean fallback rating card.
+Because this is a static HTML/CSS/JS repository, **never commit your Google Maps API key inside `js/config.js`**, or GitHub Push Protection will block your push. Instead:
+
+1. **Local Development (VS Code Live Server):**
+   - Copy `.env.example` to `.env` (already ignored by `.gitignore`) and put:
+     ```env
+     GOOGLE_MAPS_API_KEY=your_api_key_here
+     ```
+   - When opened on `localhost` or `127.0.0.1`, `js/main.js` automatically reads `GOOGLE_MAPS_API_KEY` from `.env` when the Reviews tab opens.
+2. **GitHub Pages Deployment (`.github/workflows/static.yml`):**
+   - In your GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+   - Name: `GOOGLE_MAPS_API_KEY`
+   - Value: paste your Google Maps JavaScript API key.
+   - The included GitHub Actions workflow injects that secret only into the temporary deploy artifact during deployment (never committed back to Git).
+3. **Restrict the API Key in Google Cloud Console (Important):**
+   - Go to **APIs & Services → Credentials** and select your key.
+   - Under **Application restrictions**, choose **Websites (HTTP referrers)** and add:
+     - `https://<your-github-username>.github.io/*`
+     - `http://127.0.0.1:*/*`
+     - `http://localhost:*/*`
+   - Under **API restrictions**, restrict the key to **Maps JavaScript API** and **Places API (New)**.
+   - Under **Billing → Budgets & alerts**, set a monthly budget alert (e.g. ₹500/month).
 
 ---
 
-## 5. Free Static Deployment (Netlify or GitHub Pages)
+## 5. Pushing & Deploying Free on GitHub Pages or Netlify
 
-- **Netlify (Fastest):** Go to [app.netlify.com/drop](https://app.netlify.com/drop) and drag-and-drop the entire `sai-ekvira-chinese` folder.
-- **GitHub Pages:** Push this folder to a GitHub repository, open **Settings → Pages**, select the `main` branch (`/ (root)`), and save.
+- **GitHub Pages (Ready with `.github/workflows/static.yml`):**
+  1. Run `git push` (`.env` is automatically ignored by `.gitignore`).
+  2. In GitHub **Settings → Pages**, set **Source** to **GitHub Actions**.
+- **Netlify:** Drag-and-drop the folder (excluding `.env`) onto [app.netlify.com/drop](https://app.netlify.com/drop), or inject the key at deploy time.

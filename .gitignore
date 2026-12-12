@@ -1,0 +1,11 @@
+# Local environment secrets (never push to GitHub)
+.env
+.env.*
+!.env.example
+
+# Optional local overrides
+js/config.local.js
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db

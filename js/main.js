@@ -2178,6 +2178,28 @@
     }
   }
 
+  async function resolveGoogleApiKey(configKey) {
+    if (configKey) return configKey;
+    const host = window.location.hostname;
+    const isLocal = host === "localhost" || host === "127.0.0.1";
+    if (!isLocal) return "";
+
+    try {
+      const res = await fetch(".env", { cache: "no-store" });
+      if (!res.ok) return "";
+      const text = await res.text();
+      const match = text.match(/^\s*GOOGLE_MAPS_API_KEY\s*=\s*(.+)\s*$/m);
+      if (!match) return "";
+      let val = match[1].trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1).trim();
+      }
+      return cleanConfigValue(val);
+    } catch (e) {
+      return "";
+    }
+  }
+
   async function initReviewsTab() {
     reviewsInitialized = true;
     const g = CFG.google || {};
@@ -2189,7 +2211,7 @@
     const loadingEl = document.getElementById("reviews-loading");
     const fallbackEl = document.getElementById("reviews-fallback");
 
-    const apiKey = cleanConfigValue(g.apiKey);
+    const apiKey = await resolveGoogleApiKey(cleanConfigValue(g.apiKey));
     const placeId = cleanConfigValue(g.placeId);
 
     // Empty API key or unconfigured Place ID -> immediately show clean fallback

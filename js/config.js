@@ -79,14 +79,15 @@ window.SITE_CONFIG = {
   schemaOpeningHours: ["Mo-Su 12:00-23:00"],
 
   /* --------------------------------------------------------------------------
-   * 5. GOOGLE MAPS & LIVE REVIEWS SETUP (Boilerplate — plug in when ready)
+   * 5. GOOGLE MAPS & LIVE REVIEWS SETUP
    * --------------------------------------------------------------------------
-   * HOW TO FILL LATER:
-   * - placeId: Find via Google Place ID Finder (see README). Example: "ChIJ..."
-   * - mapEmbedSrc: Google Maps -> Share -> Embed a map -> copy ONLY the src="..." URL.
-   * - apiKey: Google Cloud Maps JavaScript API key (restrict by HTTP referrer!).
-   *   Leave apiKey as "" (or leave placeholders as "[[...]]") to cleanly show
-   *   the fallback rating card with zero errors.
+   * SECURITY NOTE (DO NOT PASTE REAL API KEYS HERE IF PUSHING TO GITHUB):
+   * - Locally (VS Code Live Server): put GOOGLE_MAPS_API_KEY=... in `.env`
+   *   (which is listed in .gitignore and automatically read on localhost).
+   * - GitHub Pages live site: add GOOGLE_MAPS_API_KEY under your repository's
+   *   Settings -> Secrets and variables -> Actions. The workflow injects it
+   *   only during deployment without committing it to Git.
+   * - Restrict your key in Google Cloud Console by HTTP referrer + API!
    */
   google: {
     placeId: "ChIJozi9BQAL6DsR_OOWV6dsSj8",
